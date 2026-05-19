@@ -1,0 +1,12 @@
+{
+  "name": "disaster-management-india",
+  "version": "1.0.0",
+  "description": "India Disaster Analysis & Resilience Web Application",
+  "scripts": {
+    "start:backend":  "cd backend && npm start",
+    "start:frontend": "cd frontend && npm run dev",
+    "dev": "start cmd /k \"cd backend && npm run dev\" && start cmd /k \"cd frontend && npm run dev\""
+  },
+  "author": "DisasterShield India",
+  "license": "MIT"
+}
