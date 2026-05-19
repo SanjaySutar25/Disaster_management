@@ -214,8 +214,13 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'OK', message: 'Disaster API is running', timestamp: new Date() });
 });
 
-// ─── Start Server ──────────────────────────────────────────────────────────────
-app.listen(PORT, () => {
-  console.log(`✅ Disaster API Server running on http://localhost:${PORT}`);
-  console.log(`📊 Dataset loaded: ${loadData().length} records`);
-});
+// ─── Export for Vercel Serverless ─────────────────────────────────────────────
+module.exports = app;
+
+// ─── Start Server (local dev only) ────────────────────────────────────────────
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`✅ Disaster API Server running on http://localhost:${PORT}`);
+    console.log(`📊 Dataset loaded: ${loadData().length} records`);
+  });
+}
